@@ -1,0 +1,9 @@
+@model Models.EditableNote
+
+
+<input class="editable-note-image" asp-for="ImageUrl" placeholder="URL картинки" data-image-preview="true" />
+<div class="editable-note-content">
+    <input class="editable-note-title" asp-for="Title" placeholder="Заголовок" />
+    <textarea class="editable-note-description" asp-for="Description" placeholder="Описание" data-autogrow="true"></textarea>
+</div>
+

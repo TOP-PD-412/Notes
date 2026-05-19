@@ -1,0 +1,137 @@
+﻿.notes-container {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+::deep .editable-note-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: stretch;
+}
+
+::deep .editable-note-image {
+    height: 160px;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    background: transparent;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    outline: none;
+    border: none;
+    text-align: center;
+    padding: 10px;
+}
+
+::deep .editable-note-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 0 16px 16px;
+    gap: 10px;
+}
+
+::deep .editable-note-description {
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    text-align: justify;
+    min-height: 96px;
+    resize: none;
+}
+
+::deep .editable-note-title {
+    text-align: center;
+    font-size: calc(1.3rem + .6vw);
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}
+
+::deep .editable-note-submit {
+    height: 40px;
+    border: none;
+    background: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    ::deep .editable-note-submit:hover {
+        background: #f6f6f6;
+    }
+
+::deep .note-root {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+::deep .note-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 0 16px;
+}
+
+::deep .note-image {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+}
+
+::deep .note-title {
+    text-align: center;
+}
+
+::deep .note-description {
+    text-align: justify;
+}
+
+::deep .note-footer {
+    align-self: end;
+    text-align: end;
+}
+
+    ::deep .note-footer > * {
+        display: block;
+    }
+
+::deep .note-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+::deep .note-control {
+    background-color: transparent;
+    border: none;
+}
+
+::deep .note-control:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+::deep .note-important {
+    box-shadow: 8px 8px 0 0 rgba(0, 170, 170, 0.3), -4px -4px 0 0 rgba(0, 170, 170, 0.3)
+}
+
+::deep [data-reorderable] {
+    transition: transform 0.1s ease-in-out
+}
+
+::deep .dragging {
+    opacity: 0.5;
+    transform: translateY(40px);
+}

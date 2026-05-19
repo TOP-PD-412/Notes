@@ -1,0 +1,53 @@
+﻿@using Notes.Models
+@model Models.Note
+
+@{
+    var imageUrl = Model.ImageUrl?.AbsoluteUri;
+    var isValidUrl = Uri.TryCreate(imageUrl, UriKind.Absolute, out var _);
+}
+
+@Html.AntiForgeryToken()
+
+<div class="note-root @(Model.IsImportant ? "note-important" : "")" data-editable data-importance-root>
+    <div data-view data-toggle-importance-url="@Url.Page("/Index", "ToggleImportance", new { id = Model.Id })">
+        @if (isValidUrl)
+        {
+            <div class="note-image" style="background-image: url(@imageUrl)"></div>
+        }
+        <div class="note-content">
+            <header class="note-title">
+                <h3>@Model.Title</h3>
+            </header>
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <main class="note-description">
+                    <p>@Model.Description</p>
+                </main>
+            }
+            <footer class="note-footer">
+                <span class="note-date">Создано: @Model.CreatedAt</span>
+                <span class="note-date">Обновлено: @Model.UpdatedAt</span>
+                <span class="note-date">ID: @Model.Id</span>
+            </footer>
+        </div>
+        <form class="note-controls" method="post" asp-page-handler="Delete">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="button" class="note-control" data-control-edit>Изменить</button>
+            <button type="submit" class="note-control">Удалить</button>
+        </form>
+    </div>
+    <form class="editable-note-form" method="post" asp-page-handler="Update" data-editor hidden>
+        <input type="hidden" name="id" value="@Model.Id" />
+        <partial name="Components/_EditableNote"
+                 model="@(new EditableNote
+                         {
+                             Title = Model.Title,
+                             Description = Model.Description,
+                             ImageUrl = Model.ImageUrl?.AbsoluteUri
+                         })" />
+        <div class="note-controls">
+            <button type="submit" class="note-control">Сохранить</button>
+            <button type="button" class="note-control" data-control-abort>Отменить</button>
+        </div>
+    </form>
+</div>
